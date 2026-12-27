@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-sla"
+version = "0.1.0"
+description = "Production AI agent reliability, deterministic tool-accuracy eval runner, and continuous CI/CD SLA regression gate."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+authors = [
+  {name = "Datamatix.pro Engineering", email = "info@datamatix.pro"},
+]
+keywords = ["ai-agents", "evals", "sla", "slo", "ci-cd", "regression-testing", "reliability", "datamatix-pro"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Testing",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.4",
+]
+
+[project.scripts]
+agent-sla = "agent_sla.cli:main"
+
+[project.urls]
+Homepage = "https://datamatix.pro"
+Repository = "https://github.com/datamatixpro/agent-sla"
+Issues = "https://github.com/datamatixpro/agent-sla/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
